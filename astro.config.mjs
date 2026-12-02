@@ -6,6 +6,7 @@ import keystatic from "@keystatic/astro";
 export default defineConfig({
   site: "https://life-line-trainingen.nl",
   output: "server",
+  build: { assetsInlineLimit: 0 },
   image: {
     service: passthroughImageService(),
     endpoint: { entrypoint: "./src/lib/disabled-image-endpoint.ts" },

@@ -24,7 +24,15 @@ const formEndpoint = "https://formspree.io/f/mkjgzvqz";
 
   <section class="section contact-section" aria-labelledby="contact-form-title">
     <div class="container contact-grid">
-      <form class="contact-form" id="contact-form" action={formEndpoint} method="POST">
+      <form
+        class="contact-form"
+        id="contact-form"
+        action={formEndpoint}
+        method="POST"
+        data-sending-label={page.form.sendingLabel}
+        data-success-text={page.form.successText}
+        data-error-text={page.form.errorText}
+      >
         <div class="form-heading">
           <p class="eyebrow">{page.form.eyebrow}</p>
           <h2 id="contact-form-title">{page.form.title}</h2>
@@ -119,52 +127,56 @@ const formEndpoint = "https://formspree.io/f/mkjgzvqz";
     </div>
   </section>
 
-  <script define:vars={{ sendingLabel: page.form.sendingLabel, successText: page.form.successText, errorText: page.form.errorText }}>
-    const form = document.querySelector("#contact-form");
-    const status = document.querySelector("#contact-form-status");
-    const submitButton = form?.querySelector('button[type="submit"]');
-    const submitLabel = submitButton?.textContent;
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    const status = document.querySelector<HTMLElement>("#contact-form-status");
+    const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-    form?.addEventListener("input", () => {
-      status.textContent = "";
-      delete status.dataset.state;
-    });
+    if (form && status && submitButton) {
+      const { sendingLabel = "", successText = "", errorText = "" } = form.dataset;
+      const submitLabel = submitButton.textContent;
 
-    form?.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (form.getAttribute("aria-busy") === "true") return;
+      form.addEventListener("input", () => {
+        status.textContent = "";
+        delete status.dataset.state;
+      });
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (form.getAttribute("aria-busy") === "true") return;
 
-      status.textContent = "";
-      delete status.dataset.state;
-      submitButton.disabled = true;
-      submitButton.textContent = sendingLabel;
-      form.setAttribute("aria-busy", "true");
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
 
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" },
-        });
+        status.textContent = "";
+        delete status.dataset.state;
+        submitButton.disabled = true;
+        submitButton.textContent = sendingLabel;
+        form.setAttribute("aria-busy", "true");
 
-        if (!response.ok) throw new Error("Formspree rejected the submission");
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" },
+          });
 
-        form.reset();
-        status.textContent = successText;
-        status.dataset.state = "success";
-      } catch {
-        status.textContent = errorText;
-        status.dataset.state = "error";
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = submitLabel;
-        form.removeAttribute("aria-busy");
-      }
-    });
+          if (!response.ok) throw new Error("Formspree rejected the submission");
+
+          form.reset();
+          status.textContent = successText;
+          status.dataset.state = "success";
+        } catch {
+          status.textContent = errorText;
+          status.dataset.state = "error";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = submitLabel;
+          form.removeAttribute("aria-busy");
+        }
+      });
+    }
   </script>
 </BaseLayout>
