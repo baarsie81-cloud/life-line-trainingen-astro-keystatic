@@ -15,7 +15,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'; frame-src 'none'"
+          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'sha256-YOJR0H99kQfMAdRvLfzipNU6U6xVaugA6rgXuhE8q00='; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'; frame-src 'none'"
         }
       ]
     }
