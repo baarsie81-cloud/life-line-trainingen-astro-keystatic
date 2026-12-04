@@ -44,3 +44,17 @@ Gebruikers van het online CMS hebben schrijfrechten op deze GitHub-repository no
 ## Herstel bij een verkeerde CMS-wijziging
 
 Keystatic-content staat in GitHub en iedere opgeslagen wijziging is daardoor via Git te herstellen. Zoek de betreffende contentcommit in GitHub of GitHub Desktop, maak daarvan een `Revert`-commit en laat Vercel deze herstelcommit opnieuw deployen. Gebruik geen force-push of reset op `main`.
+
+### ProseMirror-resolutie voor de blogeditor
+
+Keystatic en `prosemirror-view` moeten dezelfde instantie van
+`prosemirror-model` gebruiken. Met zowel 1.25.9 als 1.25.13 in de
+browserbundel kan een letter zichtbaar verschijnen zonder in de editorstate
+terecht te komen. De override in `pnpm-workspace.yaml` legt de gedeelde versie
+vast op 1.25.13.
+
+Herbeoordeel de override bij een update van Keystatic of ProseMirror. Verwijder
+hem pas als de lockfile één modelversie oplost en de editor tekst, opmaak en
+afbeeldingen na opslaan en heropenen behoudt op een aparte testbranch. Voer na
+`pnpm install --frozen-lockfile` de gerichte controle uit met
+`node --test tests/keystatic-prosemirror.test.mjs`.
