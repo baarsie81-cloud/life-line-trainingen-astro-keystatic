@@ -7,3 +7,8 @@ onlyBuiltDependencies:
 allowBuilds:
   esbuild: true
   sharp: true
+
+# Keep Keystatic and prosemirror-view on one model instance so their nodes and
+# fragments are compatible. Revisit after a Keystatic or ProseMirror update.
+overrides:
+  prosemirror-model: 1.25.13
