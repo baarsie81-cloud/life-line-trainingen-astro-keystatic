@@ -12,3 +12,8 @@ allowBuilds:
 # fragments are compatible. Revisit after a Keystatic or ProseMirror update.
 overrides:
   prosemirror-model: 1.25.13
+  "@vercel/nft@1.11.18>glob": 14.0.9
+  "@mapbox/node-pre-gyp@2.0.3>semver": 7.8.6
+  "glob@14.0.9>minimatch": 11.0.25
+  "@vercel/routing-utils@6.6.1>path-to-regexp": 6.3.0
+  "execa@5.1.1>cross-spawn": 7.1.2
